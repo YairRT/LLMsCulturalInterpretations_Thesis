@@ -28,4 +28,17 @@ System performance is measured using F1 score / accuracy. Results with culturall
 
 For full system details, see [`docs/system_overview.md`](docs/system_overview.md).
 
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Streamlit |
+| Backend | FastAPI + Uvicorn |
+| Database | SQLite + SQLAlchemy |
+| AI Model | Claude (Anthropic SDK); Gemini as fallback; optional open-source via HuggingFace |
+| Data / Evaluation | pandas, scikit-learn |
+| Language | Python 3.11 |
+
+For full explanation and dependency details, see [`docs/tech_stack.md`](docs/tech_stack.md).
+
 ---
