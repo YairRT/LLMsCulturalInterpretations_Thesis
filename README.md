@@ -41,4 +41,29 @@ For full system details, see [`docs/system_overview.md`](docs/system_overview.md
 
 For full explanation and dependency details, see [`docs/tech_stack.md`](docs/tech_stack.md).
 
+## Project Structure
+
+```
+├── app/                    # FastAPI backend
+│   ├── main.py             # App entry point
+│   ├── config.py           # Settings, API keys, thresholds
+│   ├── routes/             # HTTP endpoints (posts, annotations)
+│   ├── models/             # ORM table definitions, Pydantic schemas, DB session
+│   └── llm/                # Prompt templates, Anthropic SDK client, pipeline
+├── frontend/
+│   └── app.py              # Streamlit annotation GUI
+├── data/
+│   ├── raw/                # Original dataset (gitignored)
+│   └── processed/          # Cleaned/filtered CSVs
+├── evaluation/
+│   |── metrics.py          # F1, accuracy, confusion matrix
+│   └── baseline.py         # Raw LLM baseline runner
+├── docs/                   # Project documentation
+├── annotation.db           # SQLite database (gitignored)
+├── requirements.txt
+├── .env                    # API keys (gitignored)
+└── README.md
+```
+
 ---
+
