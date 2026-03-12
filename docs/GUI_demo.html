@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Annotation – Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef0f5;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Soft decorative blobs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.30;
+      pointer-events: none;
+    }
+    body::before {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #c7b8ff 0%, transparent 70%);
+      top: -100px; left: -100px;
+    }
+    body::after {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #b8e0ff 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+    }
+
+    /* ── Panel ─────────────────────────────────────────────── */
+    .panel {
+      width: 600px;
+      height: 800px;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e2e6ee;
+      box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.04),
+        0 20px 60px rgba(0, 0, 0, 0.09);
+    }
+
+    /* ── Header bar (60px) ─────────────────────────────────── */
+    .header {
+      height: 60px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      background: #ffffff;
+      border-bottom: 1px solid #edf0f5;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .logo-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #7c5cfc 0%, #a78bfa 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      box-shadow: 0 2px 8px rgba(124, 92, 252, 0.25);
+    }
+    .logo-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e1b3a;
+      letter-spacing: 0.02em;
+    }
+
+    .header-title {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #16a34a;
+      letter-spacing: 0.03em;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.35; }
+    }
+
+    /* ── Tweet area (80px) ─────────────────────────────────── */
+    .tweet-bar {
+      height: 80px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      border-bottom: 1px solid #edf0f5;
+      background: #fafbfc;
+      gap: 14px;
+    }
+
+    .tweet-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      border: 1px solid #d1d5db;
+    }
+
+    .tweet-content {
+      flex: 1;
+      overflow: hidden;
+    }
+    .tweet-handle {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ca3af;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .tweet-text {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #1f2937;
+      line-height: 1.5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ── Middle section ────────────────────────────────────── */
+    .middle {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Left sidebar – AI analysis (350px) */
+    .sidebar {
+      width: 350px;
+      flex-shrink: 0;
+      border-right: 1px solid #edf0f5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .sidebar-header {
+      padding: 14px 18px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .sidebar-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .ai-badge {
+      font-size: 9px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #7c5cfc, #a78bfa);
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 7px;
+      letter-spacing: 0.05em;
+    }
+
+    .analysis-box {
+      flex: 1;
+      margin: 0 14px 14px;
+      background: #f9fafc;
+      border: 1px solid #edf0f5;
+      border-radius: 12px;
+      padding: 16px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d1d5db transparent;
+    }
+
+    .analysis-section {
+      margin-bottom: 16px;
+    }
+    .analysis-section:last-child { margin-bottom: 0; }
+
+    .analysis-section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+    .analysis-text {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #ede9fe;
+      border: 1px solid #ddd6fe;
+      color: #6d28d9;
+    }
+    .tag.orange {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #c2410c;
+    }
+    .tag.blue {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .divider {
+      height: 1px;
+      background: #edf0f5;
+      margin: 12px 0;
+    }
+
+    /* Right area – label suggestion + options (250px) */
+    .main-area {
+      width: 250px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    /* AI suggestion top part */
+    .suggestion-area {
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid #edf0f5;
+      flex-shrink: 0;
+    }
+    .suggestion-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
+    }
+    .suggested-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ede9fe;
+      border: 1px solid #c4b5fd;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .suggested-tag-icon { font-size: 14px; }
+    .suggested-tag-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: #5b21b6;
+    }
+
+    .confidence-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .confidence-label {
+      font-size: 10px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+    .confidence-value {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7c5cfc;
+    }
+    .confidence-bar-bg {
+      height: 5px;
+      border-radius: 10px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .confidence-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #7c5cfc, #a78bfa);
+      width: 72%;
+    }
+
+    /* Options */
+    .options-area {
+      flex: 1;
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: #e5e7eb transparent;
+    }
+    .options-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #e5e7eb;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .option-btn:hover {
+      background: #f9fafb;
+      border-color: #c4b5fd;
+    }
+    .option-btn.selected {
+      background: #f5f3ff;
+      border-color: #7c5cfc;
+    }
+
+    .option-radio {
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid #d1d5db;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.15s;
+    }
+    .option-btn.selected .option-radio {
+      border-color: #7c5cfc;
+    }
+    .option-radio-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #7c5cfc;
+      display: none;
+    }
+    .option-btn.selected .option-radio-dot { display: block; }
+
+    .option-icon { font-size: 14px; flex-shrink: 0; }
+    .option-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #374151;
+      flex: 1;
+    }
+    .option-btn.selected .option-text { color: #5b21b6; }
+
+    .ai-pick-badge {
+      font-size: 9px;
+      font-weight: 700;
+      color: #7c5cfc;
+      background: #ede9fe;
+      border: 1px solid #ddd6fe;
+      border-radius: 4px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+
+    /* Feedback yes/no */
+    .feedback-block {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid #edf0f5;
+    }
+    .feedback-question {
+      font-size: 11px;
+      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+    .feedback-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .feedback-btn {
+      flex: 1;
+      padding: 6px 0;
+      border-radius: 8px;
+      border: 1.5px solid #e5e7eb;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .feedback-btn:hover {
+      border-color: #a78bfa;
+      color: #5b21b6;
+      background: #faf5ff;
+    }
+    .feedback-btn.active {
+      border-color: #7c5cfc;
+      background: #f5f3ff;
+      color: #5b21b6;
+    }
+
+    /* ── Footer (56px) ─────────────────────────────────────── */
+    .footer {
+      height: 56px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-top: 1px solid #edf0f5;
+      background: #fafbfc;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      padding: 7px 18px;
+      border-radius: 8px;
+      border: 1.5px solid #e5e7eb;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-btn:hover {
+      border-color: #a78bfa;
+      color: #5b21b6;
+      background: #faf5ff;
+    }
+    .nav-btn.primary {
+      background: #7c5cfc;
+      border-color: #7c5cfc;
+      color: #ffffff;
+    }
+    .nav-btn.primary:hover {
+      background: #6d4ef0;
+      border-color: #6d4ef0;
+      color: #ffffff;
+    }
+
+    .tweet-counter {
+      font-size: 11px;
+      font-weight: 500;
+      color: #9ca3af;
+      letter-spacing: 0.04em;
+    }
+    .tweet-counter span {
+      font-weight: 700;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="panel">
+
+    <!-- ── Header bar ─────────────────────────────────── -->
+    <div class="header">
+      <div class="logo">
+        <div class="logo-icon">🧠</div>
+        <div class="logo-text">AnnotAI</div>
+      </div>
+      <div class="header-title">Tweet Annotation</div>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        Session Active
+      </div>
+    </div>
+
+    <!-- ── Tweet display ──────────────────────────────── -->
+    <div class="tweet-bar">
+      <div class="tweet-avatar">👤</div>
+      <div class="tweet-content">
+        <div class="tweet-handle">Anonymous</div>
+        <div class="tweet-text">
+          i swear if one more person says that i'm done 😤 absolutely done 💢
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Middle: sidebar + main ─────────────────────── -->
+    <div class="middle">
+
+      <!-- Left sidebar: AI analysis -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-label">AI Analysis</div>
+          <div class="ai-badge">Claude</div>
+        </div>
+
+        <div class="analysis-box">
+
+          <div class="analysis-section">
+            <div class="analysis-section-title">Summary</div>
+            <div class="analysis-text">
+              The author expresses strong frustration directed at a repeated situation or behaviour. The tone is terse and emotionally escalated, with a clear threat of disengagement ("i'm done"). The use of emphatic language suggests a breaking point rather than a first-time reaction.
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="analysis-section">
+            <div class="analysis-section-title">Linguistic cues</div>
+            <div class="tag-row">
+              <span class="tag">escalation marker</span>
+              <span class="tag orange">repetition ("done")</span>
+              <span class="tag">threat of exit</span>
+              <span class="tag blue">emphatic adverb</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="analysis-section">
+            <div class="analysis-section-title">Emotional signal</div>
+            <div class="analysis-text">
+              The emoji pair 😤💢 reinforces an aggressive or highly agitated state. These are conventionally associated with extreme irritation or barely contained anger, amplifying the written content significantly.
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="analysis-section">
+            <div class="analysis-section-title">Ambiguity note</div>
+            <div class="analysis-text">
+              Target and trigger are unknown. The vagueness ("that", "one more person") makes it impossible to determine whether the frustration is directed at a person, a situation, or a group. May require further context.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right main area: suggestion + options -->
+      <div class="main-area">
+
+        <!-- AI label suggestion -->
+        <div class="suggestion-area">
+          <div class="suggestion-label">AI Suggestion</div>
+          <div class="suggested-tag">
+            <span class="suggested-tag-icon">😤</span>
+            <span class="suggested-tag-text">Aggression</span>
+          </div>
+          <div class="confidence-row">
+            <div class="confidence-label">Confidence</div>
+            <div class="confidence-value">72%</div>
+          </div>
+          <div class="confidence-bar-bg">
+            <div class="confidence-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Label options -->
+        <div class="options-area">
+          <div class="options-label">Select Label</div>
+
+          <button class="option-btn selected ai-pick" onclick="selectLabel(this)">
+            <div class="option-radio"><div class="option-radio-dot"></div></div>
+            <span class="option-icon">😤</span>
+            <span class="option-text">Aggression</span>
+            <span class="ai-pick-badge">AI</span>
+          </button>
+
+          <button class="option-btn" onclick="selectLabel(this)">
+            <div class="option-radio"><div class="option-radio-dot"></div></div>
+            <span class="option-icon">💔</span>
+            <span class="option-text">Loss</span>
+          </button>
+
+          <button class="option-btn" onclick="selectLabel(this)">
+            <div class="option-radio"><div class="option-radio-dot"></div></div>
+            <span class="option-icon">🔷</span>
+            <span class="option-text">Other</span>
+          </button>
+
+          <div class="feedback-block">
+            <div class="feedback-question">Was the AI suggestion helpful?</div>
+            <div class="feedback-btns">
+              <button class="feedback-btn" onclick="toggleFeedback(this)">Yes</button>
+              <button class="feedback-btn" onclick="toggleFeedback(this)">No</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Footer ────────────────────────────────────── -->
+    <div class="footer">
+      <button class="nav-btn">← Previous</button>
+      <div class="tweet-counter"><span>1</span> / 20</div>
+      <button class="nav-btn primary">Next →</button>
+    </div>
+
+  </div>
+
+  <script>
+    function selectLabel(btn) {
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+    function toggleFeedback(btn) {
+      document.querySelectorAll('.feedback-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
