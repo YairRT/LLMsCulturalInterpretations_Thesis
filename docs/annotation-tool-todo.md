@@ -41,8 +41,6 @@
 - [ ] 🔴 **4.3 Build data ingestion endpoint** — Create a `POST /upload` API route that accepts CSV/JSON files, validates structure, and inserts samples into the database. `→ requires: 4.2`
 - [ ] 🔴 **4.4 Build annotation CRUD endpoints** — Implement `GET /samples/:id`, `POST /annotations`, `PATCH /annotations/:id`, `DELETE /annotations/:id` routes. `→ requires: 4.2`
 - [ ] 🔴 **4.5 Build annotation export endpoint** — Create a `GET /export` route that returns all completed annotations in JSON-Lines or CSV format. `→ requires: 4.4`
-- [ ] 🔵 **4.6 Add user authentication** — Implement JWT-based login so multiple annotators can be tracked independently. `→ requires: 4.2`
-
 ---
 
 ## Phase 5 — AI Model Integration
