@@ -17,6 +17,15 @@ def get_session():
     Session = sessionmaker(bind=engine)
     return Session()
 
+def add_to_db(session, instances):
+    session.add_all(instances)
+    session.commit()
+
+
 
 if __name__ == "__main__":
     init_db()
+
+
+# How to run this file:
+# python -m app.db

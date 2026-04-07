@@ -1,5 +1,10 @@
 data/
 .env
 .venv/
+venv/
 QA.txt
 app.db
+
+**/__pycache__/
+*.pyc
+*.pyo
