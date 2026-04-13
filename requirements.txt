@@ -17,7 +17,6 @@ debugpy==1.8.20
 decorator==5.2.1
 distro==1.9.0
 docstring_parser==0.17.0
-emoji==2.15.0
 executing==2.2.1
 fastapi==0.135.1
 gitdb==4.0.12

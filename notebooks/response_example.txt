@@ -1,0 +1,37 @@
+```json
+{
+  "summary": "A brief eulogy expressing grief and loss over someone named Tyquan, likely a younger person or close associate. The tone is mournful and direct, using standard RIP (Rest in Peace) framing typical of social media mourning.",
+  "linguistic_cues": [
+    {
+      "marker": "Rip",
+      "type": "mourning_marker",
+      "interpretation": "Standard abbreviation for 'Rest in Peace' — explicit death acknowledgment and tribute"
+    },
+    {
+      "marker": "Lil bro",
+      "type": "kinship_reference",
+      "interpretation": "Suggests either biological relation, age difference, or close emotional bond within peer/community network; 'lil' indicates younger or subordinate position"
+    },
+    {
+      "marker": "tyquan",
+      "type": "implicit_reference",
+      "interpretation": "Specific individual name; likely deceased but no biographical detail provided; may be locally known within community"
+    }
+  ],
+  "emotional_signal": {
+    "emojis_present": [],
+    "emoji_interpretation": "No emojis present; absence of 🕊️, 💔, or other visual mourning markers simplifies interpretation but does not negate grief register",
+    "overall_charge": "grief"
+  },
+  "ambiguity_note": {
+    "flagged": true,
+    "reason": "Limited context: no date of death, cause, circumstance, or relationship details provided. Cannot determine if death was recent or historical, or whether post is primary mourning vs. periodic remembrance. No indication of broader threat or escalation."
+  },
+  "label_suggestion": "Loss",
+  "confidence": {
+    "level": "High",
+    "score": 0.92,
+    "rationale": "RIP + personal name + kinship marker form a clear and unambiguous mourning statement. No aggressive language, threats, or rival references present. Interpretation is straightforward despite limited context."
+  }
+}
+```

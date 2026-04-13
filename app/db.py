@@ -21,7 +21,9 @@ def add_to_db(session, instances):
     session.add_all(instances)
     session.commit()
 
-
+def erasse_table(session, table):
+    session.query(table).delete()
+    session.commit()
 
 if __name__ == "__main__":
     init_db()

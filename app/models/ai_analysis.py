@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, ForeignKey, String
+from sqlalchemy import Column, Integer, ForeignKey, String, Float
 from sqlalchemy.orm import relationship
 from app.models.base import Base
 from app.config import TableNames
@@ -14,7 +14,8 @@ class AIAnalysis(Base):
     emotional_signals = Column(String, nullable=False)
     ambiguity_note = Column(String, nullable=True)
     suggested_label = Column(String, nullable=False)
-    confidence_score = Column(Integer, nullable=False)
+    confidence_score = Column(Float, nullable=False)
+    confidence_explanation = Column(String, nullable=True)
     raw_response = Column(String, nullable=False)
     model_name = Column(String, nullable=False)
     version = Column(String, nullable=False)
