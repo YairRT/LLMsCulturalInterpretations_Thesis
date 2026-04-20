@@ -13,23 +13,24 @@ from data.preprocessing import processed_csv_to_sample_db, print_db_contents
 from llm_analysis.analyzer import print_ai_analysis_table, get_all_samples, ai_analysis_pipeline
 
 
-number_of_samples = 10
-version = "0.0"
+number_of_samples = 20
+version = "1.0"
 
 def main():
     # Step 1: Initialize a new database
-    #print('----------------------------')
-    #print("Initializing the database...")
+    
+    print('----------------------------')
+    print("Initializing the database...")
     init_db()
     session = get_session()
-    #print("Database initialized.")
+    print("Database initialized.")
 
     # Step 2 and 3: Run batch processing of a subset of tweets and store in the database
-    #print('----------------------------')
-    #print(f"Processing the first {number_of_samples} tweets and storing them in the database...")
+    print('----------------------------')
+    print(f"Processing the first {number_of_samples} tweets and storing them in the database...")
     processed_csv_to_sample_db('data/processed/processed_data.csv', number_of_samples)
-    #print_db_contents()
-    #print("Batch processing completed and samples stored in the database.")
+    print_db_contents()
+    print("Batch processing completed and samples stored in the database.")
 
     # Step 4: Print the table to verify the entries
     #print('----------------------------')
@@ -38,15 +39,18 @@ def main():
     #print("Entries verified.")
 
     # Step 5: Run the AI pipeline analysis with version (0.0)
-    #print('----------------------------')
-    #print(f"Running the AI pipeline analysis with version {version}...")
+    print('----------------------------')
+    print(f"Running the AI pipeline analysis with version {version}...")
     samples = get_all_samples(session)
-    ai_analysis_pipeline(samples, version)
-    #print("AI pipeline analysis completed.")
+    print("Running Claude analysis...")
+    ai_analysis_pipeline(samples, version, llm_model='Claude')
+    print("Running ChatGPT analysis...")
+    ai_analysis_pipeline(samples, version, llm_model='ChatGPT')
+    print("AI pipeline analysis completed.")
 
 
     # Step 6: Print the table to verify the new entries
-    #print('----------------------------')
+    print('----------------------------')
     #print("Current entries in the AIAnalysis table:")
     #print_ai_analysis_table()
     #print("AIAnalysis entries verified.")

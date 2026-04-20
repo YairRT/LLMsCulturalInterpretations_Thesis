@@ -3,11 +3,13 @@
 # 2. Store in into the database
 
 import json
-from llm_analysis.client import  LLMClient
+from llm_analysis.client import  LLMClient, ChatGPTClient
 from app.db import get_session, add_to_db, erasse_table
 from app.models.sample import Sample
 from app.models.ai_analysis import AIAnalysis
 from llm_analysis.parser import LLMOutputParser
+from llm_analysis.parser import ChatGPTParser
+
 
 
 # Pass from sample to AIAnalysis
@@ -62,13 +64,22 @@ def read_samples(session):
 
         
 
-def ai_analysis_pipeline(samples, version):
-    llm_client = LLMClient()
+def ai_analysis_pipeline(samples, version, llm_model = 'Claude'):
+    if llm_model == 'Claude':
+        llm_client = LLMClient()
+    elif llm_model == 'ChatGPT':
+        llm_client = ChatGPTClient()
     ai_analyses = []
 
     for sample in samples:
         llm_output = llm_client.analyze_post(sample.tweet_text)
-        parsed = LLMOutputParser(llm_output, llm_client.model)
+        if llm_model == 'Claude':
+            parsed = LLMOutputParser(llm_output)
+        elif llm_model == 'ChatGPT':
+            parsed = ChatGPTParser(llm_output)
+        if parsed.summary is None:
+            print(f"Warning: skipping sample {sample.id} — parser returned no summary.")
+            continue
         ai_analysis = to_ai_analysis_model(parsed, sample, version) # type: ignore
 
         ai_analyses.append(ai_analysis)
@@ -95,7 +106,8 @@ if __name__ == "__main__":
     print_ai_analysis_table()
     print("The table after adding the AI analyses")
 
-    ai_analysis_pipeline(samples, version)
+    ai_analysis_pipeline(samples, version, llm_model='Claude')
+    ai_analysis_pipeline(samples, version, llm_model='ChatGPT')
     print('----------------------------')
     print('Table after adding the AI analyses')
     print_ai_analysis_table()

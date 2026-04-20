@@ -1,18 +1,16 @@
 import os
 import dotenv
-import anthropic
 from llm_analysis.prompts import Prompts
 
 dotenv.load_dotenv()
 
-DEFAULT_MODEL = "claude-haiku-4-5-20251001"
+DEFAULT_CLAUDE_MODEL = "claude-haiku-4-5-20251001"
+DEFAULT_OPENAI_MODEL = "gpt-5.4-mini"
 MAX_TOKENS = 1024
 
 
-class LLMClient:
-
-    def __init__(self, model: str = DEFAULT_MODEL, use_cultural_prompt: bool = True):
-        self.client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+class BaseLLMClient:
+    def __init__(self, model: str, use_cultural_prompt: bool = True) -> None:
         self.model = model
         self.system_prompt = (
             Prompts.cultural_system_prompt_version_0
@@ -20,6 +18,14 @@ class LLMClient:
             else Prompts.baseline_system_prompt_version_0
         )
 
+
+
+class LLMClient(BaseLLMClient):
+
+    def __init__(self, model: str = DEFAULT_CLAUDE_MODEL, use_cultural_prompt: bool = True):
+        import anthropic
+        self.client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+        super().__init__(model=model, use_cultural_prompt=use_cultural_prompt)
     
     # Right now we will use a per tweet call
     # because the number of cache tokens neede for this model
@@ -39,3 +45,25 @@ class LLMClient:
             ],
         )
         return message.content[0].text # type: ignore
+
+class ChatGPTClient(BaseLLMClient):
+
+    def __init__(self, model: str = DEFAULT_OPENAI_MODEL, use_cultural_prompt: bool = True):
+        from openai import OpenAI
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        super().__init__(model=model, use_cultural_prompt=use_cultural_prompt)
+    
+    def analyze_post(self, tweet_text: str) -> str:
+        input_message = f"Analyze the following tweet:\n\n<tweet>\n{tweet_text}\n</tweet>"
+        response = self.client.chat.completions.create(
+            model=self.model,
+            max_completion_tokens=MAX_TOKENS,
+            messages=[
+                {"role": "system", "content": self.system_prompt},
+                {"role": "user", "content": input_message}
+            ],
+            response_format={"type": "json_object"},
+        ) # type: ignore
+        return response.choices[0].message.content # type: ignore
+
+

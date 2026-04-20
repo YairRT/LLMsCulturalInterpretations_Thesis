@@ -41,14 +41,15 @@ def print_db_contents():
     ai_table.add_column("Suggested Label", style="green")
     ai_table.add_column("Confidence", justify="right")
     ai_table.add_column("Summary", max_width=40)
-    ai_table.add_column("Linguistic Cues", max_width=30)
+    #ai_table.add_column("Linguistic Cues", max_width=30)
     ai_table.add_column("Emotional Signals", max_width=30)
     ai_table.add_column("Ambiguity Note", max_width=30)
     ai_table.add_column("Confidence Explanation", max_width=40)
     ai_table.add_column("Version", style="yellow")
 
+    model_labels = {a.model_name for a in analyses}
 
-    for row in analyses:
+    for row in [a for a in analyses if a.sample_id < 5]:
         ai_table.add_row(
             str(row.id),
             row.sample.tweet_text,
@@ -57,7 +58,7 @@ def print_db_contents():
             row.suggested_label,
             f"{row.confidence_score:.2f}",
             row.summary,
-            row.linguistic_cues,
+            #row.linguistic_cues,
             row.emotional_signals,
             row.ambiguity_note or "-",
             row.confidence_explanation or "-",
