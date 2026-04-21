@@ -57,7 +57,7 @@ def raw_to_processed_csv(raw_data_path, processed_data_path):
 
 
 
-def processed_csv_to_sample_db(processed_data_path, number_of_samples=10):
+def processed_csv_to_sample_db(processed_data_path, number_of_samples=None):
     # Load processed data from csv
     df = pd.read_csv(processed_data_path)
     # Add column 'has_emoji'
@@ -67,7 +67,7 @@ def processed_csv_to_sample_db(processed_data_path, number_of_samples=10):
     df['split'] = df.index.to_series().apply(lambda x: 'train' if x < len(df)*0.8 else ('val' if x < len(df)*0.9 else 'test'))
 
     # Generate Sample model instances from dataframe
-    samples = df_to_sample_model(df, number_of_samples)
+    samples = df_to_sample_model(df, number_of_samples) # type: ignore
     # Save all data to the sample database
 
     #for sample in samples:
@@ -84,9 +84,10 @@ def write_to_db(instances):
 
 
 
-def df_to_sample_model(df, number_of_samples=10):
+def df_to_sample_model(df, number_of_samples=None):
     samples = []
-    df = df.iloc[:number_of_samples] # to test with only 10 rows for now
+    if number_of_samples != None:
+        df = df.iloc[:number_of_samples] # to test with only 10 rows for now
     for _, row in df.iterrows(): 
         sample = Sample(
             tweet_text=row['CONTENT'],

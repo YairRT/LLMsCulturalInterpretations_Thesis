@@ -10,19 +10,20 @@ To do list:
 
 from app.db import init_db, get_session, add_to_db, erasse_table
 from data.preprocessing import processed_csv_to_sample_db, print_db_contents
-from llm_analysis.analyzer import print_ai_analysis_table, get_all_samples, ai_analysis_pipeline
+from llm_analysis.analyzer import print_ai_analysis_table, get_all_samples, ai_analysis_pipeline, get_n_samples, erase_ai_analyses_table
 
 
-number_of_samples = 20
+number_of_samples = None
+number_of_ai_analyses = 50
 version = "1.0"
 
 def main():
     # Step 1: Initialize a new database
-    
+    session = get_session()
+    '''
     print('----------------------------')
     print("Initializing the database...")
     init_db()
-    session = get_session()
     print("Database initialized.")
 
     # Step 2 and 3: Run batch processing of a subset of tweets and store in the database
@@ -37,11 +38,13 @@ def main():
     #print("Current entries in the database:")
     #print_db_contents()
     #print("Entries verified.")
+    '''
+
 
     # Step 5: Run the AI pipeline analysis with version (0.0)
     print('----------------------------')
     print(f"Running the AI pipeline analysis with version {version}...")
-    samples = get_all_samples(session)
+    samples = get_n_samples(session, number_of_ai_analyses)
     print("Running Claude analysis...")
     ai_analysis_pipeline(samples, version, llm_model='Claude')
     print("Running ChatGPT analysis...")

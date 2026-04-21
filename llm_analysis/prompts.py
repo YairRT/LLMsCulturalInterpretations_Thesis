@@ -54,7 +54,7 @@ class Prompting_Sections:
         "flagged": true,
         "reason": "string or null — what is unclear (target, trigger, context)"
     },
-    "label_suggestion": "Loss | Aggression | Other",
+    "label_suggestion": "loss | aggression | other",
     "confidence": {
         "level": "Low | Medium | High",
         "score": 0.75,

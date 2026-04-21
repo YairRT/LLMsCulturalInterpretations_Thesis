@@ -70,8 +70,16 @@ def ai_analysis_pipeline(samples, version, llm_model = 'Claude'):
     elif llm_model == 'ChatGPT':
         llm_client = ChatGPTClient()
     ai_analyses = []
+    skipped_samples = {}
+
+    session = get_session()
+    existing_keys = get_existing_analysis_keys(session, version, llm_client.model_name)
+    session.close()
 
     for sample in samples:
+        if sample.id in existing_keys:
+            print(f"Skipping sample {sample.id} — already analysed with {llm_client.model_name} {version}.")
+            continue
         llm_output = llm_client.analyze_post(sample.tweet_text)
         if llm_model == 'Claude':
             parsed = LLMOutputParser(llm_output)
@@ -79,16 +87,37 @@ def ai_analysis_pipeline(samples, version, llm_model = 'Claude'):
             parsed = ChatGPTParser(llm_output)
         if parsed.summary is None:
             print(f"Warning: skipping sample {sample.id} — parser returned no summary.")
+            skipped_samples[sample.id] = sample.tweet_text
+            
             continue
         ai_analysis = to_ai_analysis_model(parsed, sample, version) # type: ignore
 
         ai_analyses.append(ai_analysis)
+    
+    with open(f'{llm_model}_skipped_response.txt', 'w') as f:
+        f.write(json.dumps(skipped_samples, indent=2))
 
     store_ai_analyses(ai_analyses)
 
 def get_all_samples(session):
     samples = session.query(Sample).all()
     return samples
+
+def get_n_samples(session, number):
+    samples = session.query(Sample).limit(number).all()
+    return samples
+
+def erase_ai_analyses_table(session):
+    session.query(AIAnalysis).delete()
+    session.commit()
+
+
+def get_existing_analysis_keys(session, version, model_name):
+    rows = session.query(AIAnalysis.sample_id).filter(
+        AIAnalysis.version == version,
+        AIAnalysis.model_name == model_name,
+    ).all()
+    return {row.sample_id for row in rows}
 
 
 # Make sure that the way of reading the LLM output is correct

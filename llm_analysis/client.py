@@ -10,7 +10,8 @@ MAX_TOKENS = 1024
 
 
 class BaseLLMClient:
-    def __init__(self, model: str, use_cultural_prompt: bool = True) -> None:
+    def __init__(self, model: str, model_name: str,use_cultural_prompt: bool = True,) -> None:
+        self.model_name = model_name
         self.model = model
         self.system_prompt = (
             Prompts.cultural_system_prompt_version_0
@@ -22,10 +23,10 @@ class BaseLLMClient:
 
 class LLMClient(BaseLLMClient):
 
-    def __init__(self, model: str = DEFAULT_CLAUDE_MODEL, use_cultural_prompt: bool = True):
+    def __init__(self, model: str = DEFAULT_CLAUDE_MODEL, use_cultural_prompt: bool = True, model_name = 'Claude_Haiku_4.5'):
         import anthropic
         self.client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
-        super().__init__(model=model, use_cultural_prompt=use_cultural_prompt)
+        super().__init__(model=model, use_cultural_prompt=use_cultural_prompt, model_name=model_name)
     
     # Right now we will use a per tweet call
     # because the number of cache tokens neede for this model
@@ -48,10 +49,10 @@ class LLMClient(BaseLLMClient):
 
 class ChatGPTClient(BaseLLMClient):
 
-    def __init__(self, model: str = DEFAULT_OPENAI_MODEL, use_cultural_prompt: bool = True):
+    def __init__(self, model: str = DEFAULT_OPENAI_MODEL, use_cultural_prompt: bool = True, model_name = 'ChatGPT_5.4_mini'):
         from openai import OpenAI
         self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-        super().__init__(model=model, use_cultural_prompt=use_cultural_prompt)
+        super().__init__(model=model, use_cultural_prompt=use_cultural_prompt,model_name=model_name)
     
     def analyze_post(self, tweet_text: str) -> str:
         input_message = f"Analyze the following tweet:\n\n<tweet>\n{tweet_text}\n</tweet>"

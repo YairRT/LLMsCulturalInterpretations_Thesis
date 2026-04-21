@@ -11,6 +11,7 @@ console = Console()
 def print_db_contents():
     session = get_session()
 
+    '''
     # ── Samples ───────────────────────────────────────────────────────────────
     samples = session.query(Sample).all()
     sample_table = Table(title="Samples", show_lines=True)
@@ -19,6 +20,7 @@ def print_db_contents():
     sample_table.add_column("Label", style="green")
     sample_table.add_column("Has Emoji", justify="center")
     sample_table.add_column("Split", style="yellow")
+
 
     for row in samples:
         sample_table.add_row(
@@ -30,6 +32,7 @@ def print_db_contents():
         )
 
     console.print(sample_table)
+    '''
 
     # ── AI Analyses ───────────────────────────────────────────────────────────
     analyses = session.query(AIAnalysis).all()
@@ -40,16 +43,16 @@ def print_db_contents():
     ai_table.add_column("Model", style="magenta")
     ai_table.add_column("Suggested Label", style="green")
     ai_table.add_column("Confidence", justify="right")
-    ai_table.add_column("Summary", max_width=40)
+    #ai_table.add_column("Summary", max_width=40)
     #ai_table.add_column("Linguistic Cues", max_width=30)
-    ai_table.add_column("Emotional Signals", max_width=30)
-    ai_table.add_column("Ambiguity Note", max_width=30)
-    ai_table.add_column("Confidence Explanation", max_width=40)
+    #ai_table.add_column("Emotional Signals", max_width=30)
+    #ai_table.add_column("Ambiguity Note", max_width=30)
+    #ai_table.add_column("Confidence Explanation", max_width=40)
     ai_table.add_column("Version", style="yellow")
 
     model_labels = {a.model_name for a in analyses}
 
-    for row in [a for a in analyses if a.sample_id < 5]:
+    for row in [a for a in analyses]:
         ai_table.add_row(
             str(row.id),
             row.sample.tweet_text,
@@ -57,11 +60,11 @@ def print_db_contents():
             f"{row.model_name} ({row.version})",
             row.suggested_label,
             f"{row.confidence_score:.2f}",
-            row.summary,
+            #row.summary,
             #row.linguistic_cues,
-            row.emotional_signals,
-            row.ambiguity_note or "-",
-            row.confidence_explanation or "-",
+            #row.emotional_signals,
+            #row.ambiguity_note or "-",
+            #row.confidence_explanation or "-",
             row.version,
         )
 
