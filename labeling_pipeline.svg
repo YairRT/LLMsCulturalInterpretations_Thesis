@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"
+     viewBox="0 0 400 500"
+     font-family="'Helvetica Neue', Arial, Helvetica, sans-serif">
+
+  <rect width="400" height="500" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="145" y="26" text-anchor="middle" font-size="13" font-weight="700"
+        fill="#1a1a1a" letter-spacing="0.2">Labeling Pipeline Overview</text>
+  <line x1="15" y1="34" x2="275" y2="34" stroke="#cccccc" stroke-width="0.8"/>
+
+  <!-- STAGE 1 -->
+  <rect x="15" y="42" width="232" height="61" rx="6" ry="6"
+        fill="#f7f7f7" stroke="#b8b8b8" stroke-width="1.1"/>
+  <text x="27" y="55"  font-size="7"   font-weight="700" fill="#999" letter-spacing="0.8">STAGE 1</text>
+  <text x="27" y="67"  font-size="9.5" font-weight="700" fill="#1a1a1a">Sample Ingestion</text>
+  <text x="27" y="79"  font-size="7.5" fill="#444">Raw tweets and ground-truth labels are loaded into</text>
+  <text x="27" y="91"  font-size="7.5" fill="#444">the database, with emoji flags recorded.</text>
+
+  <!-- STAGE 2 — LLM accent -->
+  <rect x="15" y="119" width="232" height="61" rx="6" ry="6"
+        fill="#deeef7" stroke="#4a90b8" stroke-width="1.8"/>
+  <text x="27" y="132" font-size="7"   font-weight="700" fill="#3a7a9c" letter-spacing="0.8">STAGE 2</text>
+  <text x="27" y="144" font-size="9.5" font-weight="700" fill="#1a3a50">Batch LLM Analysis</text>
+  <text x="27" y="156" font-size="7.5" fill="#2a5a78">The pipeline iterates over entries, calls the LLM</text>
+  <text x="27" y="168" font-size="7.5" fill="#2a5a78">client per tweet, and passes output to a parser.</text>
+
+  <!-- STAGE 3 -->
+  <rect x="15" y="196" width="232" height="61" rx="6" ry="6"
+        fill="#f7f7f7" stroke="#b8b8b8" stroke-width="1.1"/>
+  <text x="27" y="209" font-size="7"   font-weight="700" fill="#999" letter-spacing="0.8">STAGE 3</text>
+  <text x="27" y="221" font-size="9.5" font-weight="700" fill="#1a1a1a">Output Parsing</text>
+  <text x="27" y="233" font-size="7.5" fill="#444">The parser extracts structured fields from</text>
+  <text x="27" y="245" font-size="7.5" fill="#444">the LLM response.</text>
+
+  <!-- STAGE 4 -->
+  <rect x="15" y="273" width="232" height="61" rx="6" ry="6"
+        fill="#f7f7f7" stroke="#b8b8b8" stroke-width="1.1"/>
+  <text x="27" y="286" font-size="7"   font-weight="700" fill="#999" letter-spacing="0.8">STAGE 4</text>
+  <text x="27" y="298" font-size="9.5" font-weight="700" fill="#1a1a1a">AI Analysis Storage</text>
+  <text x="27" y="310" font-size="7.5" fill="#444">Parsed outputs are written to the database with</text>
+  <text x="27" y="322" font-size="7.5" fill="#444">model name and version for multi-run comparison.</text>
+
+  <!-- STAGE 5 -->
+  <rect x="15" y="350" width="232" height="61" rx="6" ry="6"
+        fill="#f7f7f7" stroke="#b8b8b8" stroke-width="1.1"/>
+  <text x="27" y="363" font-size="7"   font-weight="700" fill="#999" letter-spacing="0.8">STAGE 5</text>
+  <text x="27" y="375" font-size="9.5" font-weight="700" fill="#1a1a1a">Annotation Interface</text>
+  <text x="27" y="387" font-size="7.5" fill="#444">Annotator views tweet and AI-generated fields;</text>
+  <text x="27" y="399" font-size="7.5" fill="#444">label suggested by confidence score.</text>
+
+  <!-- STAGE 6 -->
+  <rect x="15" y="427" width="232" height="61" rx="6" ry="6"
+        fill="#f7f7f7" stroke="#b8b8b8" stroke-width="1.1"/>
+  <text x="27" y="440" font-size="7"   font-weight="700" fill="#999" letter-spacing="0.8">STAGE 6</text>
+  <text x="27" y="452" font-size="9.5" font-weight="700" fill="#1a1a1a">Disagreement Logging</text>
+  <text x="27" y="464" font-size="7.5" fill="#444">If annotator and AI labels disagree, the disagreement</text>
+  <text x="27" y="476" font-size="7.5" fill="#444">is logged with AI analysis usefulness noted.</text>
+
+  <!-- Downward arrows: explicit line + filled triangle (no SVG markers) -->
+  <!-- S1→S2 -->
+  <line x1="131" y1="105" x2="131" y2="113" stroke="#666" stroke-width="1.4"/>
+  <polygon points="125,113 137,113 131,119" fill="#666"/>
+  <!-- S2→S3 -->
+  <line x1="131" y1="182" x2="131" y2="190" stroke="#666" stroke-width="1.4"/>
+  <polygon points="125,190 137,190 131,196" fill="#666"/>
+  <!-- S3→S4 -->
+  <line x1="131" y1="259" x2="131" y2="267" stroke="#666" stroke-width="1.4"/>
+  <polygon points="125,267 137,267 131,273" fill="#666"/>
+  <!-- S4→S5 -->
+  <line x1="131" y1="336" x2="131" y2="344" stroke="#666" stroke-width="1.4"/>
+  <polygon points="125,344 137,344 131,350" fill="#666"/>
+  <!-- S5→S6 -->
+  <line x1="131" y1="413" x2="131" y2="421" stroke="#666" stroke-width="1.4"/>
+  <polygon points="125,421 137,421 131,427" fill="#666"/>
+
+  <!-- Database cylinder: center x=348, spans y=60 to y=334 -->
+  <rect x="315" y="60" width="66" height="274" fill="#f0f0f0" stroke="#9a9a9a" stroke-width="1.2"/>
+  <ellipse cx="348" cy="334" rx="33" ry="10" fill="#e2e2e2" stroke="#9a9a9a" stroke-width="1.2"/>
+  <ellipse cx="348" cy="60"  rx="33" ry="10" fill="#e8e8e8" stroke="#9a9a9a" stroke-width="1.2"/>
+  <text x="348" y="201" text-anchor="middle" font-size="10" font-weight="700" fill="#555">Database</text>
+
+  <!-- Dashed connectors: right edge of stage box (x=247) to cylinder left (x=315) -->
+  <!-- S1 mid y=72 -->
+  <line x1="247" y1="72" x2="315" y2="72" stroke="#888" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <circle cx="247" cy="72" r="2.5" fill="#888"/>
+  <circle cx="315" cy="72" r="2.5" fill="#888"/>
+  <!-- S2 mid y=149 (accent blue) -->
+  <line x1="247" y1="149" x2="315" y2="149" stroke="#4a90b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <circle cx="247" cy="149" r="2.5" fill="#4a90b8"/>
+  <circle cx="315" cy="149" r="2.5" fill="#4a90b8"/>
+  <!-- S4 mid y=303 -->
+  <line x1="247" y1="303" x2="315" y2="303" stroke="#888" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <circle cx="247" cy="303" r="2.5" fill="#888"/>
+  <circle cx="315" cy="303" r="2.5" fill="#888"/>
+
+</svg>

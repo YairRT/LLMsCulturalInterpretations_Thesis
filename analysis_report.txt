@@ -1,0 +1,159 @@
+============================================================
+VERSION FILTER : 4.0
+DATE           : 2026-04-29 12:16:44
+TOTAL ANALYSES : 200
+============================================================
+
+--- AI Suggested Label Distribution ---
+[ChatGPT_5.4_mini] (n=100)
+  aggress: 29
+  loss: 11
+  other: 60
+[Claude_Haiku_4.5] (n=100)
+  aggress: 16
+  loss: 12
+  other: 71
+
+--- Overall Accuracy ---
+[ChatGPT_5.4_mini]  57/100 = 57.00%
+[Claude_Haiku_4.5]  55/100 = 55.00%
+
+--- Per-Label Accuracy ---
+[ChatGPT_5.4_mini]
+  aggress: 17/35 = 49%
+  loss: 8/20 = 40%
+  other: 32/45 = 71%
+[Claude_Haiku_4.5]
+  aggress: 9/35 = 26%
+  loss: 9/20 = 45%
+  other: 37/45 = 82%
+
+--- F1 Scores ---
+[ChatGPT_5.4_mini]
+  aggress: 0.531
+  loss: 0.516
+  other: 0.610
+  macro: 0.552
+[Claude_Haiku_4.5]
+  aggress: 0.353
+  loss: 0.562
+  other: 0.638
+  macro: 0.518
+
+--- Accuracy: With vs. Without Emoji ---
+[ChatGPT_5.4_mini]  with emoji: 60.00%  |  without emoji: 54.55%
+[Claude_Haiku_4.5]  with emoji: 51.11%  |  without emoji: 58.18%
+
+--- Model Agreement ---
+Total tweets (both models): 100
+  Agree:              84 (84%)
+  ChatGPT_5.4_mini right: 9
+  Claude_Haiku_4.5 right: 7
+  Both wrong:         0
+
+============================================================
+VERSION FILTER : 3.0
+DATE           : 2026-04-29 12:16:17
+TOTAL ANALYSES : 200
+============================================================
+
+--- AI Suggested Label Distribution ---
+[ChatGPT_5.4_mini] (n=100)
+  aggress: 35
+  loss: 8
+  other: 57
+[Claude_Haiku_4.5] (n=100)
+  aggress: 27
+  loss: 13
+  other: 60
+
+--- Overall Accuracy ---
+[ChatGPT_5.4_mini]  53/100 = 53.00%
+[Claude_Haiku_4.5]  58/100 = 58.00%
+
+--- Per-Label Accuracy ---
+[ChatGPT_5.4_mini]
+  aggress: 20/35 = 57%
+  loss: 4/20 = 20%
+  other: 29/45 = 64%
+[Claude_Haiku_4.5]
+  aggress: 16/35 = 46%
+  loss: 9/20 = 45%
+  other: 33/45 = 73%
+
+--- F1 Scores ---
+[ChatGPT_5.4_mini]
+  aggress: 0.571
+  loss: 0.286
+  other: 0.569
+  macro: 0.475
+[Claude_Haiku_4.5]
+  aggress: 0.516
+  loss: 0.545
+  other: 0.629
+  macro: 0.563
+
+--- Accuracy: With vs. Without Emoji ---
+[ChatGPT_5.4_mini]  with emoji: 57.78%  |  without emoji: 49.09%
+[Claude_Haiku_4.5]  with emoji: 60.00%  |  without emoji: 56.36%
+
+--- Model Agreement ---
+Total tweets (both models): 100
+  Agree:              77 (77%)
+  ChatGPT_5.4_mini right: 8
+  Claude_Haiku_4.5 right: 13
+  Both wrong:         2
+
+============================================================
+VERSION FILTER : 1.0
+DATE           : 2026-04-29 12:15:58
+TOTAL ANALYSES : 199
+============================================================
+
+--- AI Suggested Label Distribution ---
+[ChatGPT_5.4_mini] (n=100)
+  aggress: 43
+  loss: 10
+  other: 47
+[Claude_Haiku_4.5] (n=99)
+  aggress: 24
+  loss: 16
+  other: 59
+
+--- Overall Accuracy ---
+[ChatGPT_5.4_mini]  59/100 = 59.00%
+[Claude_Haiku_4.5]  58/99 = 58.59%
+
+--- Per-Label Accuracy ---
+[ChatGPT_5.4_mini]
+  aggress: 25/35 = 71%
+  loss: 7/20 = 35%
+  other: 27/45 = 60%
+[Claude_Haiku_4.5]
+  aggress: 15/35 = 43%
+  loss: 11/20 = 55%
+  other: 32/44 = 73%
+
+--- F1 Scores ---
+[ChatGPT_5.4_mini]
+  aggress: 0.641
+  loss: 0.467
+  other: 0.587
+  macro: 0.565
+[Claude_Haiku_4.5]
+  aggress: 0.508
+  loss: 0.611
+  other: 0.621
+  macro: 0.580
+
+--- Accuracy: With vs. Without Emoji ---
+[ChatGPT_5.4_mini]  with emoji: 64.44%  |  without emoji: 54.55%
+[Claude_Haiku_4.5]  with emoji: 59.09%  |  without emoji: 58.18%
+
+--- Model Agreement ---
+Total tweets (both models): 99
+  Agree:              72 (73%)
+  ChatGPT_5.4_mini right: 13
+  Claude_Haiku_4.5 right: 13
+  Both wrong:         1
+

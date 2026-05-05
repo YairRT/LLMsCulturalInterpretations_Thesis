@@ -14,8 +14,13 @@ from llm_analysis.analyzer import print_ai_analysis_table, get_all_samples, ai_a
 
 
 number_of_samples = None
-number_of_ai_analyses = 50
-version = "1.0"
+number_of_ai_analyses = 100
+version = "4.0"
+
+# SKIP VERSION 2.0
+# VERSION 1.0 - CULTURAL PROMPT 0 SHOT EXAMPLES
+# VERSION 3.0 - BASELINE PROMPT 0 SHOT EXAMPLES
+# VERSION 4.0 - CULTURAL PROMPT WITH GROUNDING AND EXAMPLES
 
 def main():
     # Step 1: Initialize a new database

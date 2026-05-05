@@ -30,10 +30,49 @@ class Prompting_Sections:
     prescriptive.
     --- END CULTURAL GROUNDING ---'''
 
+
+    example_block = '''
+    --- EXAMPLES ---
+    Example 1:
+    Tweet: "if yu get caught jus never snitch 🤐One Day Yu Coming Home 💯"
+    Label: other
+    Reason: This person is saying that if you were to get caught doing an unlawful crime, there is no point in telling on
+    the next man because eventually you will be released from jail (and face the repercussions of having
+    told). This person is speaking from prior knowledge which is why he uses the emoji 💯.
+
+    Example 2:
+    Tweet: "Anybody could get 👏 n dis 💩 🙅‍♀️ lackin period 🔫 💯"
+    Label: aggression
+    Reason: After domain-expert-informed translation, the tweet warns that anyone can be shot
+    in gang life and instructs others not to be caught unarmed and unprepared, constituting a
+    threat referencing gun violence.
+
+    Example 3:
+    Tweet: "aint kill yo mans & ion kno ya homie"
+    Label: other
+    Reason: Despite appearing to reference violence, domain experts identified these as lyrics
+    from a Chicago rapper (Lil Durk), meaning the post contains no original aggression or loss expression.
+
+    Example 4:
+    Tweet: "Jay Smokin thinkin bout DMoney 😔🙏💉"
+    Label: loss
+    Reason: The domain expert explained this tweet simultaneously references the alleged killing
+    of a rival (coded as marijuana use) and expresses grief over a killed friend (DMoney) killed.
+    --- END EXAMPLES ---
+    '''
+    
+
     task_instruction = '''--- TASK ---
     You will receive a single tweet. Analyze it and return a structured JSON 
     response with exactly the fields defined below. Do not include any text outside 
     the JSON object.'''
+
+    @staticmethod
+    def additional_context(context: str) -> str:
+        return f'''--- ADDITIONAL CONTEXT ---
+    The human annotator provided the following context about this tweet:
+    {context}
+    --- END ADDITIONAL CONTEXT ---'''
 
     output_format = '''--- OUTPUT FORMAT ---
     {
@@ -65,14 +104,25 @@ class Prompting_Sections:
 
 class Prompts:
 
-    baseline_system_prompt_version_0 = Prompting_Sections.baseline_role + '\n' + \
+    '''cultural_system_prompt_version_0 = Prompting_Sections.baseline_role + '\n' + \
+        Prompting_Sections.task_instruction + '\n' + \
+        Prompting_Sections.output_format'''
+
+    '''cultural_system_prompt_version_0 = Prompting_Sections.cultural_role + '\n' + \
+        Prompting_Sections.cultural_grounding + '\n' + \
+        Prompting_Sections.task_instruction + '\n' + \
+        Prompting_Sections.output_format'''
+    
+    cultural_system_prompt_version_0 = Prompting_Sections.cultural_role + '\n' + \
+        Prompting_Sections.cultural_grounding + '\n' + \
+        Prompting_Sections.example_block + '\n' + \
         Prompting_Sections.task_instruction + '\n' + \
         Prompting_Sections.output_format
 
-    cultural_system_prompt_version_0 = Prompting_Sections.cultural_role + '\n' + \
-        Prompting_Sections.cultural_grounding + '\n' + \
-        Prompting_Sections.task_instruction + '\n' + \
-        Prompting_Sections.output_format
+    @staticmethod
+    def with_context(context: str) -> str:
+        return Prompts.cultural_system_prompt_version_0 + '\n' + \
+            Prompting_Sections.additional_context(context)
 
 
 
