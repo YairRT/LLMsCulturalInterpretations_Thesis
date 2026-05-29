@@ -46,6 +46,22 @@ class LLMClient(BaseLLMClient):
             ],
         )
         return message.content[0].text # type: ignore
+    
+    def analyze_post_additional_context(self, tweet_text: str, context: str) -> str:
+
+        context_system_prompt = Prompts.with_context(context)
+        message = self.client.messages.create(
+            model=self.model,
+            max_tokens=MAX_TOKENS,
+            system=context_system_prompt,
+            messages=[
+                {
+                    "role": "user",
+                    "content": f"Analyze the following tweet:\n\n<tweet>\n{tweet_text}\n</tweet>",
+                }
+            ],
+        )
+        return message.content[0].text # type: ignore
 
 class ChatGPTClient(BaseLLMClient):
 
@@ -66,5 +82,31 @@ class ChatGPTClient(BaseLLMClient):
             response_format={"type": "json_object"},
         ) # type: ignore
         return response.choices[0].message.content # type: ignore
+    
+    def analyze_post_additional_context(self, tweet_text: str, context: str) -> str:
+        context_system_prompt = Prompts.with_context(context)
+        input_message = f"Analyze the following tweet:\n\n<tweet>\n{tweet_text}\n</tweet>"
+        response = self.client.chat.completions.create(
+            model=self.model,
+            max_completion_tokens=MAX_TOKENS,
+            messages=[
+                {"role": "system", "content": context_system_prompt},
+                {"role": "user", "content": input_message}
+            ],
+            response_format={"type": "json_object"},
+        ) # type: ignore
+        return response.choices[0].message.content # type: ignore
 
 
+
+'''if __name__ == "__main__":
+    client = LLMClient()
+    test_tweet = "I can't believe this happened 😡 #outrage"
+    context = "This tweet was posted in response to a news article about a controversial event."
+    response_with_context = client.analyze_post_additional_context(test_tweet, context)
+
+    print('.............................................')
+
+    client = ChatGPTClient()
+    response_with_context_chatgpt = client.analyze_post_additional_context(test_tweet,
+    context)'''

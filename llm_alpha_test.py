@@ -15,12 +15,18 @@ from llm_analysis.analyzer import print_ai_analysis_table, get_all_samples, ai_a
 
 number_of_samples = None
 number_of_ai_analyses = 100
-version = "4.0"
+version = "9.0"
 
 # SKIP VERSION 2.0
 # VERSION 1.0 - CULTURAL PROMPT 0 SHOT EXAMPLES
+# VERSION 2.0 - NOT USED
 # VERSION 3.0 - BASELINE PROMPT 0 SHOT EXAMPLES
 # VERSION 4.0 - CULTURAL PROMPT WITH GROUNDING AND EXAMPLES
+# VERSION 5.0 - ANOTHER VERSION OF CULTURAL PROMPT WITH DEFINITION OF LABELS
+# VERSION 6.0 - CoT integration with confidence score and rationale
+# VERSION 7.0 - CoT integration with confidence score and rationale, and more detailed definitions of labels in the prompt
+# VERSION 8.0 - NOT USED
+# VERSION 9.0 - Another version of the cultural prompt with typo fixes and more detailed definitions and boundaries.
 
 def main():
     # Step 1: Initialize a new database
