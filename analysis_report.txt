@@ -1,4 +1,57 @@
 ============================================================
+VERSION FILTER : 5.0
+DATE           : 2026-05-06 17:02:46
+TOTAL ANALYSES : 200
+============================================================
+
+--- AI Suggested Label Distribution ---
+[ChatGPT_5.4_mini] (n=100)
+  aggress: 33
+  loss: 13
+  other: 54
+[Claude_Haiku_4.5] (n=100)
+  aggress: 24
+  loss: 12
+  other: 64
+
+--- Overall Accuracy ---
+[ChatGPT_5.4_mini]  61/100 = 61.00%
+[Claude_Haiku_4.5]  60/100 = 60.00%
+
+--- Per-Label Accuracy ---
+[ChatGPT_5.4_mini]
+  aggress: 20/35 = 57%
+  loss: 9/20 = 45%
+  other: 32/45 = 71%
+[Claude_Haiku_4.5]
+  aggress: 15/35 = 43%
+  loss: 9/20 = 45%
+  other: 36/45 = 80%
+
+--- F1 Scores ---
+[ChatGPT_5.4_mini]
+  aggress: 0.588
+  loss: 0.545
+  other: 0.646
+  macro: 0.593
+[Claude_Haiku_4.5]
+  aggress: 0.508
+  loss: 0.562
+  other: 0.661
+  macro: 0.577
+
+--- Accuracy: With vs. Without Emoji ---
+[ChatGPT_5.4_mini]  with emoji: 64.44%  |  without emoji: 58.18%
+[Claude_Haiku_4.5]  with emoji: 62.22%  |  without emoji: 58.18%
+
+--- Model Agreement ---
+Total tweets (both models): 100
+  Agree:              80 (80%)
+  ChatGPT_5.4_mini right: 10
+  Claude_Haiku_4.5 right: 9
+  Both wrong:         1
+
+============================================================
 VERSION FILTER : 4.0
 DATE           : 2026-04-29 12:16:44
 TOTAL ANALYSES : 200

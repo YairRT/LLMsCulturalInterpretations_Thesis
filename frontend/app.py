@@ -9,6 +9,8 @@ from app.db import get_session
 from app.models.sample import Sample
 from app.models.ai_analysis import AIAnalysis
 from app.models.annotation import Annotation
+from llm_analysis.client import LLMClient, ChatGPTClient
+from llm_analysis.parser import LLMOutputParser, ChatGPTParser
 
 LABELS = ["aggression", "loss", "other"]
 MODEL_DISPLAY = {
@@ -87,6 +89,27 @@ def save_annotation(session, sample, analysis, annotation_label, is_useful):
             is_useful=is_useful,
             version=VERSION,
         ))
+    session.commit()
+
+
+def reanalyze_with_context(session, sample, analysis, context):
+    if analysis.model_name == "Claude_Haiku_4.5":
+        client = LLMClient()
+        raw = client.analyze_post_additional_context(sample.tweet_text, context)
+        parsed = LLMOutputParser(raw)
+    else:
+        client = ChatGPTClient()
+        raw = client.analyze_post_additional_context(sample.tweet_text, context)
+        parsed = ChatGPTParser(raw)
+
+    analysis.summary = parsed.summary
+    analysis.linguistic_cues = json.dumps(parsed.linguistic_cues)
+    analysis.emotional_signals = json.dumps(parsed.emotional_signal)
+    analysis.ambiguity_note = parsed.ambiguity_note
+    analysis.suggested_label = parsed.label_suggestion
+    analysis.confidence_score = parsed.confidence_score
+    analysis.raw_response = raw
+    analysis.confidence_explanation = parsed.confidence_explanation
     session.commit()
 
 
@@ -180,10 +203,9 @@ context = st.text_area(
     key="extra_context",
 )
 if st.button("Send to AI", disabled=not context):
-    st.session_state.sent_context = context
-
-if st.session_state.get("sent_context"):
-    st.write("**Context sent:**", st.session_state.sent_context)
+    with st.spinner("Re-analyzing with context…"):
+        reanalyze_with_context(session, sample, analysis, context)
+    st.rerun()
 
 with st.form("annotation"):
     col_label, col_useful = st.columns(2)
