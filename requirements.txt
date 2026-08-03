@@ -13,12 +13,15 @@ certifi==2026.2.25
 charset-normalizer==3.4.6
 click==8.3.1
 comm==0.2.3
+contourpy==1.3.3
+cycler==0.12.1
 debugpy==1.8.20
 decorator==5.2.1
 distro==1.9.0
 docstring_parser==0.17.0
 executing==2.2.1
 fastapi==0.135.1
+fonttools==4.62.1
 gitdb==4.0.12
 GitPython==3.1.46
 h11==0.16.0
@@ -36,9 +39,11 @@ jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 jupyter_client==8.8.0
 jupyter_core==5.9.1
+kiwisolver==1.5.0
 Mako==1.3.10
 markdown-it-py==4.0.0
 MarkupSafe==3.0.3
+matplotlib==3.10.8
 matplotlib-inline==0.2.1
 mdurl==0.1.2
 narwhals==2.18.0
@@ -62,6 +67,7 @@ pydantic-settings==2.13.1
 pydantic_core==2.41.5
 pydeck==0.9.1
 Pygments==2.19.2
+pyparsing==3.3.2
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.2
 pytz==2026.1.post1
@@ -72,6 +78,7 @@ rich==15.0.0
 rpds-py==0.30.0
 scikit-learn==1.8.0
 scipy==1.17.1
+seaborn==0.13.2
 six==1.17.0
 smmap==5.0.3
 sniffio==1.3.1

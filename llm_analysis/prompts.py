@@ -107,9 +107,6 @@ class Prompting_Sections:
     Label: aggression
     Reason: The domain expert explained this tweet simultaneously references the alleged killing
     of a rival named Jay (coded as marijuana use) and expresses grief over a killed friend (DMoney).
-    Because there is a forward-directed threat (coded killing of a rival), which overrides the co-occurring grief signal per the tiebreaker rule,
-    this is labeled as aggression.
-
 
     --- END EXAMPLES ---
     '''
